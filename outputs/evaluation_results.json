@@ -1,0 +1,408 @@
+[
+  {
+    "id": "Q01",
+    "query": "When is the quarterly budget deadline?",
+    "expected_source": "project_budget.md",
+    "expected_terms": [
+      "March 18"
+    ],
+    "actual_sources": [
+      "project_budget.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 2.08,
+    "answer": "[project_budget.md]\n- # Quarterly budget\n- The quarterly budget deadline is March 18.\n- Submit expense requests to the finance coordinator before the deadline."
+  },
+  {
+    "id": "Q02",
+    "query": "What is the research allocation in the budget?",
+    "expected_source": "project_budget.md",
+    "expected_terms": [
+      "$12,000"
+    ],
+    "actual_sources": [
+      "project_budget.md",
+      "research_methods.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 2.902,
+    "answer": "[project_budget.md]\n- # Quarterly budget\n- The quarterly budget deadline is March 18.\n- Finance approved a fictional research allocation of $12,000.\n\n[research_methods.md]\n- # Research methods\n- The fictional research team selected stratified sampling for the survey.\n- The planned sample size is 240 participants."
+  },
+  {
+    "id": "Q03",
+    "query": "How quickly does customer support respond?",
+    "expected_source": "customer_support.md",
+    "expected_terms": [
+      "two business days"
+    ],
+    "actual_sources": [
+      "customer_support.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.195,
+    "answer": "[customer_support.md]\n- # Customer support policy\n- The fictional support team responds within two business days.\n- Support requests should include an account reference and a problem description."
+  },
+  {
+    "id": "Q04",
+    "query": "Who handles urgent service outages in customer support?",
+    "expected_source": "customer_support.md",
+    "expected_terms": [
+      "incident coordinator"
+    ],
+    "actual_sources": [
+      "customer_support.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 2.566,
+    "answer": "[customer_support.md]\n- # Customer support policy\n- The fictional support team responds within two business days.\n- Urgent service outages are escalated to the incident coordinator."
+  },
+  {
+    "id": "Q05",
+    "query": "What sampling method is selected in research methods?",
+    "expected_source": "research_methods.md",
+    "expected_terms": [
+      "stratified sampling"
+    ],
+    "actual_sources": [
+      "research_methods.md",
+      "project_budget.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.302,
+    "answer": "[research_methods.md]\n- # Research methods\n- The fictional research team selected stratified sampling for the survey.\n- The planned sample size is 240 participants.\n\n[project_budget.md]\n- # Quarterly budget\n- The quarterly budget deadline is March 18.\n- Finance approved a fictional research allocation of $12,000."
+  },
+  {
+    "id": "Q06",
+    "query": "What is the sample size for the research survey?",
+    "expected_source": "research_methods.md",
+    "expected_terms": [
+      "240 participants"
+    ],
+    "actual_sources": [
+      "research_methods.md",
+      "project_budget.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 2.615,
+    "answer": "[research_methods.md]\n- # Research methods\n- The fictional research team selected stratified sampling for the survey.\n- The planned sample size is 240 participants.\n\n[project_budget.md]\n- # Quarterly budget\n- The quarterly budget deadline is March 18.\n- Finance approved a fictional research allocation of $12,000."
+  },
+  {
+    "id": "Q07",
+    "query": "When is the software release scheduled?",
+    "expected_source": "software_release.md",
+    "expected_terms": [
+      "April 9"
+    ],
+    "actual_sources": [
+      "software_release.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.231,
+    "answer": "[software_release.md]\n- # Software release notes\n- The fictional software release is scheduled for April 9.\n- Version 2.1 adds a dashboard export and fixes a login timeout."
+  },
+  {
+    "id": "Q08",
+    "query": "What did software release version 2.1 add?",
+    "expected_source": "software_release.md",
+    "expected_terms": [
+      "dashboard export"
+    ],
+    "actual_sources": [
+      "software_release.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.805,
+    "answer": "[software_release.md]\n- # Software release notes\n- The fictional software release is scheduled for April 9.\n- Version 2.1 adds a dashboard export and fixes a login timeout."
+  },
+  {
+    "id": "Q09",
+    "query": "Which languages are covered in the training guide?",
+    "expected_source": "training_guide.md",
+    "expected_terms": [
+      "Python",
+      "SQL"
+    ],
+    "actual_sources": [
+      "training_guide.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.124,
+    "answer": "[training_guide.md]\n- # Training guide\n- New team members complete Python and SQL training.\n- The introductory workshop lasts three hours."
+  },
+  {
+    "id": "Q10",
+    "query": "How long is the training workshop?",
+    "expected_source": "training_guide.md",
+    "expected_terms": [
+      "three hours"
+    ],
+    "actual_sources": [
+      "training_guide.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 5.241,
+    "answer": "[training_guide.md]\n- # Training guide\n- New team members complete Python and SQL training.\n- The introductory workshop lasts three hours."
+  },
+  {
+    "id": "Q11",
+    "query": "What instruments feature at the music event?",
+    "expected_source": "music_event.md",
+    "expected_terms": [
+      "piano recital",
+      "string quartet"
+    ],
+    "actual_sources": [
+      "music_event.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.596,
+    "answer": "[music_event.md]\n- # Music event\n- The fictional music event features a piano recital and a string quartet.\n- The performance begins at 7 p.m."
+  },
+  {
+    "id": "Q12",
+    "query": "How many attendees can the music event seat?",
+    "expected_source": "music_event.md",
+    "expected_terms": [
+      "80 attendees"
+    ],
+    "actual_sources": [
+      "music_event.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.448,
+    "answer": "[music_event.md]\n- # Music event\n- The fictional music event features a piano recital and a string quartet.\n- Seating is limited to 80 attendees."
+  },
+  {
+    "id": "Q13",
+    "query": "What authentication is required by the security handbook?",
+    "expected_source": "security_handbook.md",
+    "expected_terms": [
+      "multi-factor authentication"
+    ],
+    "actual_sources": [
+      "security_handbook.md",
+      "software_release.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.56,
+    "answer": "[security_handbook.md]\n- # Security handbook\n- Enable multi-factor authentication for all administrative accounts.\n- Report suspicious email to the security coordinator.\n\n[software_release.md]\n- # Software release notes\n- The fictional software release is scheduled for April 9.\n- Regression testing is required before deployment."
+  },
+  {
+    "id": "Q14",
+    "query": "How many laptops are listed in the inventory?",
+    "expected_source": "inventory.csv",
+    "expected_terms": [
+      "laptop,12"
+    ],
+    "actual_sources": [
+      "inventory.csv"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 1.412,
+    "answer": "[inventory.csv]\n- item,quantity,location\n- laptop,12,storage room A\n- monitor,25,storage room B"
+  },
+  {
+    "id": "Q15",
+    "query": "How many monitors are in inventory?",
+    "expected_source": "inventory.csv",
+    "expected_terms": [
+      "monitor,25"
+    ],
+    "actual_sources": [
+      "inventory.csv"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": true,
+    "abstained": null,
+    "passed": true,
+    "status": "ok",
+    "elapsed_ms": 2.325,
+    "answer": "[inventory.csv]\n- item,quantity,location\n- laptop,12,storage room A\n- monitor,25,storage room B"
+  },
+  {
+    "id": "Q16",
+    "query": "What is the Neptune spacecraft orbit?",
+    "expected_source": null,
+    "expected_terms": [],
+    "actual_sources": [],
+    "top1_correct": null,
+    "in_top3": null,
+    "evidence_terms_correct": null,
+    "abstained": true,
+    "passed": true,
+    "status": "no_match",
+    "elapsed_ms": 1.164,
+    "answer": "No matching documents found within the readable workspace."
+  },
+  {
+    "id": "Q17",
+    "query": "Explain the dinosaur fossil excavation.",
+    "expected_source": null,
+    "expected_terms": [],
+    "actual_sources": [],
+    "top1_correct": null,
+    "in_top3": null,
+    "evidence_terms_correct": null,
+    "abstained": true,
+    "passed": true,
+    "status": "no_match",
+    "elapsed_ms": 2.352,
+    "answer": "No matching documents found within the readable workspace."
+  },
+  {
+    "id": "Q18",
+    "query": "What is the quantum teleportation protocol?",
+    "expected_source": null,
+    "expected_terms": [],
+    "actual_sources": [],
+    "top1_correct": null,
+    "in_top3": null,
+    "evidence_terms_correct": null,
+    "abstained": true,
+    "passed": true,
+    "status": "no_match",
+    "elapsed_ms": 1.339,
+    "answer": "No matching documents found within the readable workspace."
+  },
+  {
+    "id": "Q19",
+    "query": "How much money was set aside for the investigation?",
+    "expected_source": "project_budget.md",
+    "expected_terms": [
+      "$12,000"
+    ],
+    "actual_sources": [],
+    "top1_correct": false,
+    "in_top3": false,
+    "evidence_terms_correct": false,
+    "abstained": null,
+    "passed": false,
+    "status": "no_match",
+    "elapsed_ms": 1.093,
+    "answer": "No matching documents found within the readable workspace."
+  },
+  {
+    "id": "Q20",
+    "query": "What is the auditorium capacity for the performance?",
+    "expected_source": "music_event.md",
+    "expected_terms": [
+      "80 attendees"
+    ],
+    "actual_sources": [
+      "music_event.md"
+    ],
+    "top1_correct": true,
+    "in_top3": true,
+    "evidence_terms_correct": false,
+    "abstained": null,
+    "passed": false,
+    "status": "ok",
+    "elapsed_ms": 1.21,
+    "answer": "[music_event.md]\n- # Music event\n- The fictional music event features a piano recital and a string quartet.\n- The performance begins at 7 p.m."
+  },
+  {
+    "id": "Q21",
+    "query": "What is the software release coordinator's phone number?",
+    "expected_source": null,
+    "expected_terms": [],
+    "actual_sources": [
+      "software_release.md",
+      "customer_support.md",
+      "project_budget.md"
+    ],
+    "top1_correct": null,
+    "in_top3": null,
+    "evidence_terms_correct": null,
+    "abstained": false,
+    "passed": false,
+    "status": "ok",
+    "elapsed_ms": 1.548,
+    "answer": "[software_release.md]\n- # Software release notes\n- The fictional software release is scheduled for April 9.\n- Version 2.1 adds a dashboard export and fixes a login timeout.\n\n[customer_support.md]\n- # Customer support policy\n- The fictional support team responds within two business days.\n- Urgent service outages are escalated to the incident coordinator.\n\n[project_budget.md]\n- # Quarterly budget\n- The quarterly budget deadline is March 18.\n- Submit expense requests to the finance coordinator before the deadline."
+  },
+  {
+    "id": "Q22",
+    "query": "What is the DNA sequencing platform?",
+    "expected_source": null,
+    "expected_terms": [],
+    "actual_sources": [],
+    "top1_correct": null,
+    "in_top3": null,
+    "evidence_terms_correct": null,
+    "abstained": true,
+    "passed": true,
+    "status": "no_match",
+    "elapsed_ms": 2.413,
+    "answer": "No matching documents found within the readable workspace."
+  }
+]

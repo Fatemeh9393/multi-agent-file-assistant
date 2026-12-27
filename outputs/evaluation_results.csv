@@ -1,0 +1,104 @@
+id,query,expected_source,expected_terms,actual_sources,top1_correct,in_top3,evidence_terms_correct,abstained,passed,status,elapsed_ms,answer
+Q01,When is the quarterly budget deadline?,project_budget.md,"[""March 18""]","[""project_budget.md""]",True,True,True,,True,ok,2.08,"[project_budget.md]
+- # Quarterly budget
+- The quarterly budget deadline is March 18.
+- Submit expense requests to the finance coordinator before the deadline."
+Q02,What is the research allocation in the budget?,project_budget.md,"[""$12,000""]","[""project_budget.md"", ""research_methods.md""]",True,True,True,,True,ok,2.902,"[project_budget.md]
+- # Quarterly budget
+- The quarterly budget deadline is March 18.
+- Finance approved a fictional research allocation of $12,000.
+
+[research_methods.md]
+- # Research methods
+- The fictional research team selected stratified sampling for the survey.
+- The planned sample size is 240 participants."
+Q03,How quickly does customer support respond?,customer_support.md,"[""two business days""]","[""customer_support.md""]",True,True,True,,True,ok,1.195,"[customer_support.md]
+- # Customer support policy
+- The fictional support team responds within two business days.
+- Support requests should include an account reference and a problem description."
+Q04,Who handles urgent service outages in customer support?,customer_support.md,"[""incident coordinator""]","[""customer_support.md""]",True,True,True,,True,ok,2.566,"[customer_support.md]
+- # Customer support policy
+- The fictional support team responds within two business days.
+- Urgent service outages are escalated to the incident coordinator."
+Q05,What sampling method is selected in research methods?,research_methods.md,"[""stratified sampling""]","[""research_methods.md"", ""project_budget.md""]",True,True,True,,True,ok,1.302,"[research_methods.md]
+- # Research methods
+- The fictional research team selected stratified sampling for the survey.
+- The planned sample size is 240 participants.
+
+[project_budget.md]
+- # Quarterly budget
+- The quarterly budget deadline is March 18.
+- Finance approved a fictional research allocation of $12,000."
+Q06,What is the sample size for the research survey?,research_methods.md,"[""240 participants""]","[""research_methods.md"", ""project_budget.md""]",True,True,True,,True,ok,2.615,"[research_methods.md]
+- # Research methods
+- The fictional research team selected stratified sampling for the survey.
+- The planned sample size is 240 participants.
+
+[project_budget.md]
+- # Quarterly budget
+- The quarterly budget deadline is March 18.
+- Finance approved a fictional research allocation of $12,000."
+Q07,When is the software release scheduled?,software_release.md,"[""April 9""]","[""software_release.md""]",True,True,True,,True,ok,1.231,"[software_release.md]
+- # Software release notes
+- The fictional software release is scheduled for April 9.
+- Version 2.1 adds a dashboard export and fixes a login timeout."
+Q08,What did software release version 2.1 add?,software_release.md,"[""dashboard export""]","[""software_release.md""]",True,True,True,,True,ok,1.805,"[software_release.md]
+- # Software release notes
+- The fictional software release is scheduled for April 9.
+- Version 2.1 adds a dashboard export and fixes a login timeout."
+Q09,Which languages are covered in the training guide?,training_guide.md,"[""Python"", ""SQL""]","[""training_guide.md""]",True,True,True,,True,ok,1.124,"[training_guide.md]
+- # Training guide
+- New team members complete Python and SQL training.
+- The introductory workshop lasts three hours."
+Q10,How long is the training workshop?,training_guide.md,"[""three hours""]","[""training_guide.md""]",True,True,True,,True,ok,5.241,"[training_guide.md]
+- # Training guide
+- New team members complete Python and SQL training.
+- The introductory workshop lasts three hours."
+Q11,What instruments feature at the music event?,music_event.md,"[""piano recital"", ""string quartet""]","[""music_event.md""]",True,True,True,,True,ok,1.596,"[music_event.md]
+- # Music event
+- The fictional music event features a piano recital and a string quartet.
+- The performance begins at 7 p.m."
+Q12,How many attendees can the music event seat?,music_event.md,"[""80 attendees""]","[""music_event.md""]",True,True,True,,True,ok,1.448,"[music_event.md]
+- # Music event
+- The fictional music event features a piano recital and a string quartet.
+- Seating is limited to 80 attendees."
+Q13,What authentication is required by the security handbook?,security_handbook.md,"[""multi-factor authentication""]","[""security_handbook.md"", ""software_release.md""]",True,True,True,,True,ok,1.56,"[security_handbook.md]
+- # Security handbook
+- Enable multi-factor authentication for all administrative accounts.
+- Report suspicious email to the security coordinator.
+
+[software_release.md]
+- # Software release notes
+- The fictional software release is scheduled for April 9.
+- Regression testing is required before deployment."
+Q14,How many laptops are listed in the inventory?,inventory.csv,"[""laptop,12""]","[""inventory.csv""]",True,True,True,,True,ok,1.412,"[inventory.csv]
+- item,quantity,location
+- laptop,12,storage room A
+- monitor,25,storage room B"
+Q15,How many monitors are in inventory?,inventory.csv,"[""monitor,25""]","[""inventory.csv""]",True,True,True,,True,ok,2.325,"[inventory.csv]
+- item,quantity,location
+- laptop,12,storage room A
+- monitor,25,storage room B"
+Q16,What is the Neptune spacecraft orbit?,,[],[],,,,True,True,no_match,1.164,No matching documents found within the readable workspace.
+Q17,Explain the dinosaur fossil excavation.,,[],[],,,,True,True,no_match,2.352,No matching documents found within the readable workspace.
+Q18,What is the quantum teleportation protocol?,,[],[],,,,True,True,no_match,1.339,No matching documents found within the readable workspace.
+Q19,How much money was set aside for the investigation?,project_budget.md,"[""$12,000""]",[],False,False,False,,False,no_match,1.093,No matching documents found within the readable workspace.
+Q20,What is the auditorium capacity for the performance?,music_event.md,"[""80 attendees""]","[""music_event.md""]",True,True,False,,False,ok,1.21,"[music_event.md]
+- # Music event
+- The fictional music event features a piano recital and a string quartet.
+- The performance begins at 7 p.m."
+Q21,What is the software release coordinator's phone number?,,[],"[""software_release.md"", ""customer_support.md"", ""project_budget.md""]",,,,False,False,ok,1.548,"[software_release.md]
+- # Software release notes
+- The fictional software release is scheduled for April 9.
+- Version 2.1 adds a dashboard export and fixes a login timeout.
+
+[customer_support.md]
+- # Customer support policy
+- The fictional support team responds within two business days.
+- Urgent service outages are escalated to the incident coordinator.
+
+[project_budget.md]
+- # Quarterly budget
+- The quarterly budget deadline is March 18.
+- Submit expense requests to the finance coordinator before the deadline."
+Q22,What is the DNA sequencing platform?,,[],[],,,,True,True,no_match,2.413,No matching documents found within the readable workspace.

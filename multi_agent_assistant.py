@@ -1,156 +1,138 @@
-"""
-Task 5-6-7 Part 3: Multi-Agent File Assistant
+"""File assistant coordinator. The local path is deterministic and requires no API key."""
+from __future__ import annotations
+import argparse
+from dataclasses import asdict, dataclass, field
+import json
+import logging
+from pathlib import Path
+from time import perf_counter
+from uuid import uuid4
 
-Create the main orchestrator agent that coordinates multiple specialized agents
-to handle complex file operations. This agent uses both FileSearchTool and
-FileSummarizerTool to fulfill user requests.
-
-Complete the TODOs below to implement the multi-agent assistant.
-"""
-
-import os
-from dotenv import load_dotenv
-import langroid as lr
-import langroid.language_models as lm
-from langroid.agent.tools.orchestration import DoneTool
-from file_tools import ListDirTool, ReadFileTool, WriteFileTool
+from workspace import Workspace, WorkspaceError
+from file_search_agent import FileSearchAgent
+from file_summarizer_agent import FileSummarizerAgent
 from search_tool import FileSearchTool
-# TODO 1: Import the tool classes from modules in this folder:
-#  FileSearchTool, FileSummarizerTool,
 from summarizer_tool import FileSummarizerTool
-#  ListDirTool, ReadFileTool, WriteFileTool
-# Load environment variables from .env file
-load_dotenv()
+from file_tools import write_file
 
-# Get model from environment, default to Gemini if not set
-CHAT_MODEL = os.getenv("OPENAI_CHAT_MODEL", "gemini-2.5-flash")
+LOG=logging.getLogger("file_assistant")
 
+@dataclass
+class Answer:
+    request_id: str
+    status: str
+    answer: str
+    sources: list[str] = field(default_factory=list)
+    skipped: dict[str,int] = field(default_factory=dict)
+    elapsed_ms: float = 0.0
+    error_code: str | None = None
 
-class MultiAgentFileAssistantConfig(lr.ChatAgentConfig):
-    """Configuration for the main multi-agent file assistant."""
-    
-    # TODO 2: Set a descriptive name for the orchestrator agent - NO SPACES!
-    name: str = "MultiAgentFileAssistant"
+class MultiAgentFileAssistant:
+    def __init__(self, workspace: Workspace):
+        self.workspace=workspace
+        self.search_tool=FileSearchTool(FileSearchAgent(workspace))
+        self.summarizer_tool=FileSummarizerTool(FileSummarizerAgent(workspace))
 
-    
-    # TODO 3: Configure the LLM
-    # Hint: Use lm.OpenAIGPTConfig with chat_model=CHAT_MODEL
-    # and temperature=0.1 for consistent behavior
-    llm: lm.OpenAIGPTConfig = lm.OpenAIGPTConfig(
-    chat_model=CHAT_MODEL,
-    temperature=0.1,
-)
+    def ask(self, query, directory=".", limit=3, report=None):
+        start=perf_counter(); rid=uuid4().hex[:12]
+        LOG.info("request=%s event=start mode=local",rid)
+        try:
+            result=self.search_tool.handle(directory,query,limit)
+            if not result.matches:
+                answer=Answer(rid,"no_match","No matching documents found within the readable workspace.",
+                              skipped=result.skipped)
+            else:
+                parts=[]; sources=[]; skipped=dict(result.skipped)
+                for match in result.matches:
+                    try:
+                        summary=self.summarizer_tool.handle(match.source,query)
+                    except WorkspaceError as exc:
+                        skipped[exc.code]=skipped.get(exc.code,0)+1
+                        LOG.warning("request=%s stage=summarize code=%s",rid,exc.code)
+                        continue
+                    if summary.excerpts:
+                        sources.append(summary.source)
+                        parts.append(f"[{summary.source}]\n"+"\n".join("- "+e for e in summary.excerpts))
+                status="partial" if skipped else "ok"
+                if not sources:
+                    status="no_match"
+                answer=Answer(rid,status,"\n\n".join(parts) if parts else "No readable evidence found.",
+                              sources,skipped)
+                if report and sources:
+                    # The CLI caller, not an LLM, chooses the new destination.
+                    report_content="# File assistant report\n\n"+"\n\n".join(
+                        f"## {part.split(chr(10),1)[0][1:-1]}\n"+part.split(chr(10),1)[1]
+                        for part in parts
+                    )
+                    write_file(self.workspace,report,report_content)
+        except WorkspaceError as exc:
+            answer=Answer(rid,"error",exc.message,error_code=exc.code)
+            LOG.warning("request=%s event=error code=%s",rid,exc.code)
+        answer.elapsed_ms=round((perf_counter()-start)*1000,3)
+        LOG.info("request=%s event=end status=%s sources=%d elapsed_ms=%.3f",
+                 rid,answer.status,len(answer.sources),answer.elapsed_ms)
+        return answer
 
-    # TODO 4: Remind LLM about using tools
-    # IMPORTANT -- this nudges the assistant to use tools when it forgets
-    handle_llm_no_tool: str = f"""
-    You FORGOT to use one of your TOOLs! Remember that:
-    - Use {FileSearchTool.name()} to search for files by name or content.
-    - Use {FileSummarizerTool.name()} to summarize the contents of one or more files.
-    - Use {ListDirTool.name()} to list the contents of a directory.
-    - Use {ReadFileTool.name()} to read the contents of a specific file.
-    - Use {WriteFileTool.name()} to create or update files with new content.
-    Always respond by choosing exactly ONE suitable tool (or {DoneTool.name()} when you are finished).
-    """
-    # TODO 5: Write a comprehensive system message that:
-    # - Explains this is the main file assistant that helps a user with
-    #   requests about files.
-    # - Describe when to use each tool:
-    #   * Specialized tools: FileSearchTool, FileSummarizerTool
-    #   * WriteFileTool
-    #   * DoneTool (IMPORTANT: mention using this when task is complete)
-    # - Provides guidance on handling complex requests:
-    #   * Break down complex tasks into steps
-    # - IMPORTANT: Require that it must use DoneTool.name() when task is complete
-    # - Note - do not change the last CRITICAL note about using one tool at a time!
-system_message: str = f"""
-    You are the main multi-agent file assistant orchestrator.
-    You help the user with any request involving files in the workspace.
+    def summarize(self,path,query=""):
+        start=perf_counter();rid=uuid4().hex[:12]
+        try:
+            summary=self.summarizer_tool.handle(path,query)
+            text=f"[{summary.source}]\n"+"\n".join("- "+e for e in summary.excerpts)
+            result=Answer(rid,"ok" if summary.excerpts else "no_match",text,
+                          [summary.source] if summary.excerpts else [])
+        except WorkspaceError as exc:
+            result=Answer(rid,"error",exc.message,error_code=exc.code)
+            LOG.warning("request=%s event=error code=%s",rid,exc.code)
+        result.elapsed_ms=round((perf_counter()-start)*1000,3)
+        return result
 
-    You DO NOT directly read or modify files yourself. Instead, you coordinate
-    specialized tools and agents:
+def run_multi_agent_assistant(prompt: str, workspace="demo_documents", **kwargs) -> str:
+    """Compatibility entry point for local use. Optional Langroid mode is a separate CLI option."""
+    return MultiAgentFileAssistant(Workspace(workspace)).ask(prompt,**kwargs).answer
 
-    - Use {FileSearchTool.name()} to search for files by name or by content,
-      e.g., "find all files about music" or "find finance-related notes".
-    - Use {FileSummarizerTool.name()} to summarize the contents of files that
-      have been identified (for example, after using the search tool).
-    - Use {ListDirTool.name()} to list the contents of a directory, see what
-      files and folders exist, and orient yourself in the filesystem.
-    - Use {ReadFileTool.name()} when you need to read the full contents of a
-      specific file to answer detailed questions.
-    - Use {WriteFileTool.name()} to create or update files with synthesized
-      summaries, reports, or any content the user requests.
+def configure_logging(log_path=None):
+    # No raw queries, document contents, absolute paths, or keys in application logs.
+    handlers=[logging.StreamHandler()]
+    if log_path:
+        handlers.append(logging.FileHandler(log_path,encoding="utf-8"))
+    LOG.setLevel(logging.INFO)
+    LOG.propagate=False
+    LOG.handlers.clear()
+    formatter=logging.Formatter("%(asctime)s %(levelname)s %(message)s")
+    for h in handlers:
+        h.setFormatter(formatter);LOG.addHandler(h)
 
-    For complex user requests:
-    - Break the problem into smaller, clear steps.
-    - Decide which tool to call first (search, summarize, list, read, write).
-    - Call ONE tool at a time, wait for the result, then decide the next step.
-    - Combine results from multiple tools to produce a clear final answer.
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--workspace",default="demo_documents")
+    p.add_argument("--mode",choices=["local","langroid"],default="local")
+    p.add_argument("--query")
+    p.add_argument("--summarize")
+    p.add_argument("--directory",default=".")
+    p.add_argument("--limit",type=int,default=3)
+    p.add_argument("--report",help="Optional new relative .txt/.md report path; local mode only.")
+    p.add_argument("--log",help="Optional application log file chosen by caller.")
+    p.add_argument("--allow-remote",action="store_true",help="Consent to sending permitted demo excerpts to configured LLM.")
+    args=p.parse_args()
+    if bool(args.query)==bool(args.summarize):
+        p.error("provide exactly one of --query and --summarize")
+    configure_logging(args.log)
+    try:
+        ws=Workspace(args.workspace)
+        if args.mode=="langroid":
+            if not args.allow_remote or args.summarize or args.report or args.directory!="." or args.limit!=3:
+                p.error("Langroid mode requires --query and --allow-remote; report, directory and other overrides are unavailable.")
+            from langroid_integration import run_langroid
+            result=run_langroid(ws,args.query)
+            print(json.dumps(result,indent=2));return 0 if result.get("status")!="error" else 2
+        assistant=MultiAgentFileAssistant(ws)
+        if args.summarize and args.report:
+            p.error("--report is supported only with --query")
+        result=assistant.summarize(args.summarize) if args.summarize else assistant.ask(
+            args.query,args.directory,args.limit,args.report)
+        print(json.dumps(asdict(result),indent=2));return 2 if result.status=="error" else 0
+    except WorkspaceError as exc:
+        print(json.dumps({"status":"error","error_code":exc.code,"answer":exc.message}));return 2
 
-    When you have completely finished the user's request, you MUST call the
-    {DoneTool.name()} tool to signal completion, and put a clear, detailed
-    final answer in its `content` field. This final answer should describe
-    what you did and what you found, and include any summaries or results
-    the user asked for.
-
-    If something goes wrong (no matching files, missing directory, etc.),
-    explain the issue clearly in the `content` of {DoneTool.name()} and
-    suggest what the user can try next.
-
-    CRITICAL: You CANNOT use multiple tools at once! You must use ONE tool at a time,
-        wait for the result, and THEN decide what to do next.
-    """
-
-def run_multi_agent_assistant(prompt: str) -> str:
-    """
-    Create and run the multi-agent file assistant.
-    
-    Args:
-        prompt: The user's request
-        
-    Returns:
-        The assistant's response after coordinating with specialized agents
-    """
-    # TODO 6: Create the MultiAgentFileAssistantConfig
-    config = MultiAgentFileAssistantConfig()
-   
-    # TODO 7: Create the ChatAgent
-    agent = lr.ChatAgent(config)
-    
-    # TODO 8: Enable the agent to use all required tools
-    agent.enable_message(ListDirTool)
-    agent.enable_message(ReadFileTool)
-    agent.enable_message(WriteFileTool)
-    agent.enable_message(FileSearchTool)
-    agent.enable_message(FileSummarizerTool)
-    agent.enable_message(DoneTool)
-
-
-    # TODO 9: Create a Task with interactive=False
-    task = lr.Task(agent, interactive=False)
-
-    
-    # TODO 10: Run the task with the prompt
-    # Note: No need to specify turns when using DoneTool
-    result = task.run(prompt)
-    
-    # TODO 11: Return the result
-    # Hint: result is of type ChatDocument, which has a content attribute of type str
-    return result.content
-
-
-# Example usage (uncomment to test)
-# if __name__ == "__main__":
-#     # Test complex request that needs multiple agents
-#     response = run_multi_agent_assistant(
-#         "Find all files about music and give me a summary of each one"
-#     )
-#     print("Multi-agent response:")
-#     print(response)
-#     
-#     # Test another complex request
-#     response = run_multi_agent_assistant(
-#         "Search for finance-related files and create a summary report in myfiles/finance_summary.txt"
-#     )
-#     print("\nFinance summary response:")
-#     print(response)
+if __name__=="__main__":
+    raise SystemExit(main())

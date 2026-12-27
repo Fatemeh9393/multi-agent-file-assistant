@@ -1,0 +1,170 @@
+[
+  {
+    "id": "Q01",
+    "query": "When is the quarterly budget deadline?",
+    "expected_source": "project_budget.md",
+    "expected_terms": [
+      "March 18"
+    ]
+  },
+  {
+    "id": "Q02",
+    "query": "What is the research allocation in the budget?",
+    "expected_source": "project_budget.md",
+    "expected_terms": [
+      "$12,000"
+    ]
+  },
+  {
+    "id": "Q03",
+    "query": "How quickly does customer support respond?",
+    "expected_source": "customer_support.md",
+    "expected_terms": [
+      "two business days"
+    ]
+  },
+  {
+    "id": "Q04",
+    "query": "Who handles urgent service outages in customer support?",
+    "expected_source": "customer_support.md",
+    "expected_terms": [
+      "incident coordinator"
+    ]
+  },
+  {
+    "id": "Q05",
+    "query": "What sampling method is selected in research methods?",
+    "expected_source": "research_methods.md",
+    "expected_terms": [
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "Q06",
+    "query": "What is the sample size for the research survey?",
+    "expected_source": "research_methods.md",
+    "expected_terms": [
+      "240 participants"
+    ]
+  },
+  {
+    "id": "Q07",
+    "query": "When is the software release scheduled?",
+    "expected_source": "software_release.md",
+    "expected_terms": [
+      "April 9"
+    ]
+  },
+  {
+    "id": "Q08",
+    "query": "What did software release version 2.1 add?",
+    "expected_source": "software_release.md",
+    "expected_terms": [
+      "dashboard export"
+    ]
+  },
+  {
+    "id": "Q09",
+    "query": "Which languages are covered in the training guide?",
+    "expected_source": "training_guide.md",
+    "expected_terms": [
+      "Python",
+      "SQL"
+    ]
+  },
+  {
+    "id": "Q10",
+    "query": "How long is the training workshop?",
+    "expected_source": "training_guide.md",
+    "expected_terms": [
+      "three hours"
+    ]
+  },
+  {
+    "id": "Q11",
+    "query": "What instruments feature at the music event?",
+    "expected_source": "music_event.md",
+    "expected_terms": [
+      "piano recital",
+      "string quartet"
+    ]
+  },
+  {
+    "id": "Q12",
+    "query": "How many attendees can the music event seat?",
+    "expected_source": "music_event.md",
+    "expected_terms": [
+      "80 attendees"
+    ]
+  },
+  {
+    "id": "Q13",
+    "query": "What authentication is required by the security handbook?",
+    "expected_source": "security_handbook.md",
+    "expected_terms": [
+      "multi-factor authentication"
+    ]
+  },
+  {
+    "id": "Q14",
+    "query": "How many laptops are listed in the inventory?",
+    "expected_source": "inventory.csv",
+    "expected_terms": [
+      "laptop,12"
+    ]
+  },
+  {
+    "id": "Q15",
+    "query": "How many monitors are in inventory?",
+    "expected_source": "inventory.csv",
+    "expected_terms": [
+      "monitor,25"
+    ]
+  },
+  {
+    "id": "Q16",
+    "query": "What is the Neptune spacecraft orbit?",
+    "expected_source": null,
+    "expected_terms": []
+  },
+  {
+    "id": "Q17",
+    "query": "Explain the dinosaur fossil excavation.",
+    "expected_source": null,
+    "expected_terms": []
+  },
+  {
+    "id": "Q18",
+    "query": "What is the quantum teleportation protocol?",
+    "expected_source": null,
+    "expected_terms": []
+  },
+  {
+    "id": "Q19",
+    "query": "How much money was set aside for the investigation?",
+    "expected_source": "project_budget.md",
+    "expected_terms": [
+      "$12,000"
+    ]
+  },
+  {
+    "id": "Q20",
+    "query": "What is the auditorium capacity for the performance?",
+    "expected_source": "music_event.md",
+    "expected_terms": [
+      "80 attendees"
+    ]
+  },
+  {
+    "id": "Q21",
+    "query": "What is the software release coordinator's phone number?",
+    "expected_source": null,
+    "expected_terms": []
+  },
+  {
+    "id": "Q22",
+    "query": "What is the DNA sequencing platform?",
+    "expected_source": null,
+    "expected_terms": []
+  }
+]

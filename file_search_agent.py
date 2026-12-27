@@ -1,89 +1,60 @@
-"""
-Task 5-6-7: File Search Agent
-This is already implemented from previous exercises.
-"""
+"""Deterministic lexical search specialist; shared by local and Langroid modes."""
+from __future__ import annotations
+import re
+from dataclasses import dataclass
+import logging
+from file_tools import list_files, read_file
+from workspace import Workspace, WorkspaceError
 
-import os
-from dotenv import load_dotenv
-import langroid as lr
-import langroid.language_models as lm
-from langroid.agent.tools.orchestration import DoneTool
-from file_tools import ListDirTool, ReadFileTool
+LOG=logging.getLogger("file_assistant")
+STOP=set("a an and are as at be been by can could did do does for from had has have how i in is it me of on or please should show summarize summary tell that the their them these this to was were what when where which who why will with would you your find file files document documents about all give want need list information related".split())
 
-# Load environment variables from .env file
-load_dotenv()
+# Explicit, small domain vocabulary expansion; not an embedding or general semantic model.
+TOPIC_TERMS={
+    "music": {"musical","musician","jazz","pianist","piano","composer","singer","album","orchestra"},
+    "finance": {"financial","budget","budgeting","debt","investment","investing","savings","expenses","spending"},
+}
 
-# Get model from environment, default to Gemini if not set
-CHAT_MODEL = os.getenv("OPENAI_CHAT_MODEL", "gemini-2.5-flash")
+def tokens(s):
+    return set(re.findall(r"[a-z0-9]+", s.lower()))-STOP
 
+@dataclass(frozen=True)
+class Match:
+    source: str
+    score: int
+    matched_terms: tuple[str,...]
 
-class FileSearchAgentConfig(lr.ChatAgentConfig):
-    """Configuration for the file search specialist agent."""
-    
-    name: str = "FileSearchAgent"
-    llm: lm.OpenAIGPTConfig = lm.OpenAIGPTConfig(
-        chat_model=CHAT_MODEL,
-    )
-    # IMPORTANT -- this nudges the agent to use tools when it forgets
-    handle_llm_no_tool:str = f"""
-    You FORGOT to use one of your TOOLs! Remember that:
-    - You must use a combination of {ListDirTool.name()} and {ReadFileTool.name()} 
-        to search for files;
-    - You should use {DoneTool.name()} to return your results;
-    """
+@dataclass
+class SearchResult:
+    matches: list[Match]
+    skipped: dict[str,int]
+    examined: int
 
-    system_message: str = f"""You are a file search specialist. Your job is to search for files
-    that match a given query by examining their contents.
-    
-    When given a directory and search query, follow these steps:
-    1. Use {ListDirTool.name()} to list all files in the directory
-    2. For each file found, use {ReadFileTool.name()} to read its contents
-    3. Check if the file content is relevant to the search query
-    4. Keep track of all files that match the query
-    
-    A file matches if:
-    - It contains keywords from the query
-    - Its content is related to the query topic
-    - It has information relevant to what the user is looking for
-    
-    Be thorough in your search and check all files in the directory.
-    
-    When you find matching files, use `{DoneTool.name()}` to return your results.
-    In the `content` field, provide:
-    - The names of files that match the query
-    - A brief explanation of WHY each file matches (what relevant content it contains)
-    - Format your response clearly with each file on its own line
-    
-    IMPORTANT: If no files match, use `{DoneTool.name()}` with content = EMPTY string!
-    """
+class FileSearchAgent:
+    def __init__(self, workspace: Workspace):
+        self.workspace=workspace
 
-
-# Export the agent for use by other modules
-file_search_agent = lr.ChatAgent(FileSearchAgentConfig())
-file_search_agent.enable_message([ListDirTool, ReadFileTool, DoneTool])
-
-
-def run_file_search(directory: str, query: str) -> str:
-    """
-    Create and run a file search agent to find files matching a query.
-    
-    Args:
-        directory: The directory to search in
-        query: The search query to match against file contents
-        
-    Returns:
-        A string listing the matching files, or a message if no matches
-    """
-    # Use the global file_search_agent instance
-    # Create the search task
-    task = lr.Task(file_search_agent, interactive=False)
-    
-    # Create a clear prompt for the agent
-    prompt = f"""Search for files in the directory '{directory}' that match this query: '{query}'
-    
-    Please search through all files in the directory and identify which ones are relevant to the query."""
-    
-    # Run the task and get the result
-    result = task.run(prompt)
-    
-    return result.content if hasattr(result, 'content') else str(result)
+    def search(self, query, directory=".", limit=3):
+        terms=tokens(query)
+        if not terms or len(query)>500 or not 1<=limit<=10:
+            raise WorkspaceError("INVALID_QUERY","Provide a 1–500 character meaningful query and 1–10 results.")
+        expanded=set().union(*(TOPIC_TERMS.get(t,set()) for t in terms)) - terms
+        matches,skipped,examined=[],{},0
+        for path in list_files(self.workspace,directory):
+            try: doc=read_file(self.workspace,path)
+            except WorkspaceError as exc:
+                skipped[exc.code]=skipped.get(exc.code,0)+1
+                LOG.warning("stage=search event=skip code=%s",exc.code)
+                continue
+            examined+=1
+            title=tokens(path.replace("_"," ").replace("-"," "))
+            body=tokens(doc.text)
+            common=terms & (title|body)
+            related=expanded & (title|body)
+            # Exact query matches get higher weight than topic expansions.
+            score=3*len(common)+2*len(terms&title)+len(related)
+            if score:
+                matches.append(Match(doc.source,score,tuple(sorted(common|related))))
+        matches.sort(key=lambda x:(-x.score,x.source))
+        LOG.info("stage=search event=complete examined=%d matches=%d skipped=%d",examined,len(matches),sum(skipped.values()))
+        return SearchResult(matches[:limit],skipped,examined)

@@ -1,0 +1,48 @@
+{
+  "mode": "local deterministic, adapted with explicit domain vocabulary",
+  "scenarios": 3,
+  "passed": 3,
+  "note": "Development regression on supplied original course documents after vocabulary adaptation; not an independent test or live LLM evaluation.",
+  "results": [
+    {
+      "scenario": "single-file extractive summary",
+      "expected_sources": [
+        "beethoven.md"
+      ],
+      "observed_sources": [
+        "beethoven.md"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "music topic retrieval",
+      "expected_sources": [
+        "beethoven.md",
+        "beyonce.md",
+        "bill_evans.md"
+      ],
+      "observed_sources": [
+        "beyonce.md",
+        "beethoven.md",
+        "bill_evans.md"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "finance topic retrieval and report creation",
+      "expected_sources": [
+        "budgeting_tips.md",
+        "debt_management.md",
+        "investment_basics.md"
+      ],
+      "observed_sources": [
+        "budgeting_tips.md",
+        "investment_basics.md",
+        "debt_management.md"
+      ],
+      "report_created": true,
+      "report_has_source_headers": true,
+      "passed": true
+    }
+  ]
+}

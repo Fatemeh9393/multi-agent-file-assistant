@@ -1,0 +1,11 @@
+{
+  "request_id": "a38828c5b880",
+  "status": "ok",
+  "answer": "[project_budget.md]\n- # Quarterly budget\n- The quarterly budget deadline is March 18.\n- Submit expense requests to the finance coordinator before the deadline.",
+  "sources": [
+    "project_budget.md"
+  ],
+  "skipped": {},
+  "elapsed_ms": 1.887,
+  "error_code": null
+}

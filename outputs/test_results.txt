@@ -1,0 +1,39 @@
+test_absolute_path (test_assistant.AssistantTests.test_absolute_path) ... request=a3f330318ba1 event=error code=OUTSIDE_WORKSPACE
+ok
+test_binary_rejected (test_assistant.AssistantTests.test_binary_rejected) ... request=d91b947911b1 event=error code=UNSUPPORTED_FILE
+ok
+test_file_limit (test_assistant.AssistantTests.test_file_limit) ... ok
+test_hidden_path (test_assistant.AssistantTests.test_hidden_path) ... request=20fd887fd86f event=error code=OUTSIDE_WORKSPACE
+ok
+test_inside_symlink_denied (test_assistant.AssistantTests.test_inside_symlink_denied) ... request=1be6688a9e72 event=error code=SYMLINK_DENIED
+ok
+test_invalid_encoding (test_assistant.AssistantTests.test_invalid_encoding) ... request=f5ffe8c68494 event=error code=DECODE_ERROR
+stage=search event=skip code=DECODE_ERROR
+ok
+test_invalid_query (test_assistant.AssistantTests.test_invalid_query) ... request=5511b579dc98 event=error code=INVALID_QUERY
+ok
+test_logs_do_not_include_raw_content_or_query (test_assistant.AssistantTests.test_logs_do_not_include_raw_content_or_query) ... ok
+test_max_file_count (test_assistant.AssistantTests.test_max_file_count) ... ok
+test_missing_dir (test_assistant.AssistantTests.test_missing_dir) ... request=472eef65abd0 event=error code=MISSING_DIRECTORY
+ok
+test_missing_file (test_assistant.AssistantTests.test_missing_file) ... request=6f610ebe4b41 event=error code=MISSING_FILE
+ok
+test_nested_directory (test_assistant.AssistantTests.test_nested_directory) ... ok
+test_no_match (test_assistant.AssistantTests.test_no_match) ... ok
+test_report_no_overwrite (test_assistant.AssistantTests.test_report_no_overwrite) ... request=e401c0f4c8bd event=error code=EXISTS
+ok
+test_search_rank_and_citation (test_assistant.AssistantTests.test_search_rank_and_citation) ... ok
+test_summary_is_extractive (test_assistant.AssistantTests.test_summary_is_extractive) ... ok
+test_symlink (test_assistant.AssistantTests.test_symlink) ... request=c902ef0055f3 event=error code=OUTSIDE_WORKSPACE
+ok
+test_topic_expansion_finance (test_assistant.AssistantTests.test_topic_expansion_finance) ... ok
+test_topic_expansion_music (test_assistant.AssistantTests.test_topic_expansion_music) ... ok
+test_traversal (test_assistant.AssistantTests.test_traversal) ... request=1080fb3682bd event=error code=OUTSIDE_WORKSPACE
+ok
+test_unsupported (test_assistant.AssistantTests.test_unsupported) ... request=dc151af63ae0 event=error code=UNSUPPORTED_FILE
+ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.025s
+
+OK

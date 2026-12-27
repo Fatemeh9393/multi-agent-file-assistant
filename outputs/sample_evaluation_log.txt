@@ -1,0 +1,89 @@
+2026-12-27 13:20:35,631 INFO request=7d49a3b27d52 event=start mode=local
+2026-12-27 13:20:35,633 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,633 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,633 INFO request=7d49a3b27d52 event=end status=ok sources=1 elapsed_ms=2.080
+2026-12-27 13:20:35,633 INFO request=2cb27baed7e1 event=start mode=local
+2026-12-27 13:20:35,636 INFO stage=search event=complete examined=9 matches=2 skipped=0
+2026-12-27 13:20:35,636 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,636 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,636 INFO request=2cb27baed7e1 event=end status=ok sources=2 elapsed_ms=2.902
+2026-12-27 13:20:35,636 INFO request=41af22a3c502 event=start mode=local
+2026-12-27 13:20:35,637 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,637 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,637 INFO request=41af22a3c502 event=end status=ok sources=1 elapsed_ms=1.195
+2026-12-27 13:20:35,637 INFO request=3ed5aa851463 event=start mode=local
+2026-12-27 13:20:35,640 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,640 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,640 INFO request=3ed5aa851463 event=end status=ok sources=1 elapsed_ms=2.566
+2026-12-27 13:20:35,640 INFO request=d035be009923 event=start mode=local
+2026-12-27 13:20:35,641 INFO stage=search event=complete examined=9 matches=2 skipped=0
+2026-12-27 13:20:35,641 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,641 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,641 INFO request=d035be009923 event=end status=ok sources=2 elapsed_ms=1.302
+2026-12-27 13:20:35,641 INFO request=7f7d28d483df event=start mode=local
+2026-12-27 13:20:35,644 INFO stage=search event=complete examined=9 matches=2 skipped=0
+2026-12-27 13:20:35,644 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,644 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,644 INFO request=7f7d28d483df event=end status=ok sources=2 elapsed_ms=2.615
+2026-12-27 13:20:35,644 INFO request=5f40acdfff5e event=start mode=local
+2026-12-27 13:20:35,645 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,645 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,645 INFO request=5f40acdfff5e event=end status=ok sources=1 elapsed_ms=1.231
+2026-12-27 13:20:35,645 INFO request=8ef8122fbd86 event=start mode=local
+2026-12-27 13:20:35,647 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,647 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,647 INFO request=8ef8122fbd86 event=end status=ok sources=1 elapsed_ms=1.805
+2026-12-27 13:20:35,647 INFO request=592a3d389b26 event=start mode=local
+2026-12-27 13:20:35,648 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,648 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,648 INFO request=592a3d389b26 event=end status=ok sources=1 elapsed_ms=1.124
+2026-12-27 13:20:35,648 INFO request=d763855e3026 event=start mode=local
+2026-12-27 13:20:35,652 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,653 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,653 INFO request=d763855e3026 event=end status=ok sources=1 elapsed_ms=5.241
+2026-12-27 13:20:35,653 INFO request=2ea61d4ee4d8 event=start mode=local
+2026-12-27 13:20:35,655 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,655 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,655 INFO request=2ea61d4ee4d8 event=end status=ok sources=1 elapsed_ms=1.596
+2026-12-27 13:20:35,655 INFO request=4e91cb5625fd event=start mode=local
+2026-12-27 13:20:35,656 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,656 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,656 INFO request=4e91cb5625fd event=end status=ok sources=1 elapsed_ms=1.448
+2026-12-27 13:20:35,657 INFO request=5064b6368467 event=start mode=local
+2026-12-27 13:20:35,658 INFO stage=search event=complete examined=9 matches=2 skipped=0
+2026-12-27 13:20:35,658 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,658 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,658 INFO request=5064b6368467 event=end status=ok sources=2 elapsed_ms=1.560
+2026-12-27 13:20:35,658 INFO request=f785d81c187c event=start mode=local
+2026-12-27 13:20:35,659 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,660 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,660 INFO request=f785d81c187c event=end status=ok sources=1 elapsed_ms=1.412
+2026-12-27 13:20:35,660 INFO request=b5bcc0604faf event=start mode=local
+2026-12-27 13:20:35,662 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,662 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,662 INFO request=b5bcc0604faf event=end status=ok sources=1 elapsed_ms=2.325
+2026-12-27 13:20:35,662 INFO request=7d3dd61fd1ba event=start mode=local
+2026-12-27 13:20:35,663 INFO stage=search event=complete examined=9 matches=0 skipped=0
+2026-12-27 13:20:35,663 INFO request=7d3dd61fd1ba event=end status=no_match sources=0 elapsed_ms=1.164
+2026-12-27 13:20:35,663 INFO request=089664d5379f event=start mode=local
+2026-12-27 13:20:35,665 INFO stage=search event=complete examined=9 matches=0 skipped=0
+2026-12-27 13:20:35,665 INFO request=089664d5379f event=end status=no_match sources=0 elapsed_ms=2.352
+2026-12-27 13:20:35,666 INFO request=8474935d1c55 event=start mode=local
+2026-12-27 13:20:35,667 INFO stage=search event=complete examined=9 matches=0 skipped=0
+2026-12-27 13:20:35,667 INFO request=8474935d1c55 event=end status=no_match sources=0 elapsed_ms=1.339
+2026-12-27 13:20:35,667 INFO request=d04080c3ba35 event=start mode=local
+2026-12-27 13:20:35,668 INFO stage=search event=complete examined=9 matches=0 skipped=0
+2026-12-27 13:20:35,668 INFO request=d04080c3ba35 event=end status=no_match sources=0 elapsed_ms=1.093
+2026-12-27 13:20:35,668 INFO request=907cfb029558 event=start mode=local
+2026-12-27 13:20:35,669 INFO stage=search event=complete examined=9 matches=1 skipped=0
+2026-12-27 13:20:35,669 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,669 INFO request=907cfb029558 event=end status=ok sources=1 elapsed_ms=1.210
+2026-12-27 13:20:35,669 INFO request=57649c4afa6e event=start mode=local
+2026-12-27 13:20:35,670 INFO stage=search event=complete examined=9 matches=4 skipped=0
+2026-12-27 13:20:35,671 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,671 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,671 INFO stage=summarize event=complete excerpts=3
+2026-12-27 13:20:35,671 INFO request=57649c4afa6e event=end status=ok sources=3 elapsed_ms=1.548
+2026-12-27 13:20:35,671 INFO request=ef2d3745fc62 event=start mode=local
+2026-12-27 13:20:35,673 INFO stage=search event=complete examined=9 matches=0 skipped=0
+2026-12-27 13:20:35,673 INFO request=ef2d3745fc62 event=end status=no_match sources=0 elapsed_ms=2.413

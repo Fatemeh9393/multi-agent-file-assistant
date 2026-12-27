@@ -1,0 +1,15 @@
+{
+  "mode": "local deterministic lexical search + extractive evidence",
+  "cases": 22,
+  "answerable_cases": 17,
+  "unanswerable_cases": 5,
+  "top1_hits": 16,
+  "top3_hits": 16,
+  "evidence_term_hits": 15,
+  "correct_abstentions": 4,
+  "passed": 19,
+  "top1_accuracy": 0.9411764705882353,
+  "top3_recall": 0.9411764705882353,
+  "pass_rate": 0.8636363636363636,
+  "median_local_latency_ms": 1.554
+}

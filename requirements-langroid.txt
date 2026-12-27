@@ -1,0 +1,3 @@
+# Optional experimental LLM integration, not needed for tested local mode.
+langroid>=0.68,<1
+python-dotenv>=1,<2
